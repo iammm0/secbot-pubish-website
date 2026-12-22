@@ -90,7 +90,7 @@ server/src/modules/database/
 查询对话历史。
 
 ```bash
-curl "http://127.0.0.1:8000/api/db/history?limit=10&agent=hackbot"
+curl "http://127.0.0.1:8000/api/db/history?limit=10&agent=superhackbot"
 ```
 
 支持 query 参数：
@@ -106,7 +106,7 @@ curl "http://127.0.0.1:8000/api/db/history?limit=10&agent=hackbot"
 删除对话历史。
 
 ```bash
-curl -X DELETE "http://127.0.0.1:8000/api/db/history?agent=hackbot"
+curl -X DELETE "http://127.0.0.1:8000/api/db/history?agent=superhackbot"
 ```
 
 不带过滤参数会删除全部对话历史，请谨慎使用。
@@ -125,7 +125,7 @@ export class MyService {
 
   saveExampleConversation() {
     this.db.saveConversation({
-      agentType: 'hackbot',
+      agentType: 'superhackbot',
       userMessage: '你好',
       assistantMessage: '你好，需要我帮你检查什么？',
       sessionId: 'default',
@@ -136,7 +136,7 @@ export class MyService {
 
   listRecentConversations() {
     return this.db.getConversations({
-      agentType: 'hackbot',
+      agentType: 'superhackbot',
       limit: 10,
     });
   }

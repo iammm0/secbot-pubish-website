@@ -126,8 +126,7 @@ TUI 的主界面围绕三块区域组织：
 | `/execgo` | 查看 ExecGo 沙箱模式、生效隔离级别与运行时 Capabilities |
 | `/mcp` | 查看已挂载的外部 MCP 服务器及工具列表 |
 | `/jev` | 配置 Jev 判断层（主开关、五个环节、API Key） |
-| `/agent` | 切换智能体 |
-| `/list-agents` | 查看后端返回的智能体列表 |
+| `/agent` | 查看智能体说明（统一 SuperHackbot；无切换） |
 | `/system-info` | 查看系统信息 |
 | `/db-stats` | 查看 SQLite 统计 |
 | `/help` | 查看可用工具和帮助信息 |
@@ -141,7 +140,7 @@ TUI 的主界面围绕三块区域组织：
 主要对话框位于 `terminal-ui/src/components/`：
 
 - `ModelConfigDialog.tsx`：模型 provider、API Key、Base URL 和模型名配置。
-- `AgentSelectDialog.tsx`：智能体选择。
+- 顶栏与对话区不再展示智能体切换；`/agent` 仅展示说明文案。
 - `ToolsDialog.tsx`：工具列表。
 - `HitlDialog.tsx`：敏感操作批准（`confirm_required`）与 `ask_user` 决策弹窗。
 - `RootPermissionDialog.tsx`：root 权限授权确认。

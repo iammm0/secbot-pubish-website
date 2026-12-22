@@ -42,12 +42,10 @@ Windows 工具探测与打包集成已在 `release` 分支修复，详情见 [`t
 
 ## 敏感工具与人机协同 (HITL)
 
-- 工具声明 `sensitive: true` 时：
-  - **Hackbot (HITL 模式)**：遇到敏感命令（如 `execute_command`、高危利用）会暂停并向前端发送 `confirm_required` 事件，等待操作员确认（`allow` / `deny` / `always_allow`）。
-  - **SuperHackbot (自主模式)**：敏感工具直通执行，适合自动化沙箱打靶。
-  - **ExploreAgent** 与默认 **MCP** 模式下会完全隐藏/拒绝敏感工具。
-  - TUI 与 Web/桌面端都会弹出 **HITL 审批弹窗**，任务中途 `ask_user` 也可暂停等待输入。
-- MCP 显式开放：`SECBOT_MCP_ALLOW_SENSITIVE=true`
+- 产品已统一为 **SuperHackbot**：工具声明 `sensitive: true` 时，主对话流默认 **自动执行**（不再按 Hackbot 逐步审批）。
+- **ExploreAgent** 与默认 **MCP** 模式下仍会隐藏/拒绝敏感工具；只读探索与自动化打靶语义不变。
+- 任务中途 **`ask_user`** 仍会暂停等待输入；若在其它集成中启用逐步审批，SSE 事件 `confirm_required` 与 `/api/chat/confirm-response` 仍可用。
+- MCP 显式开放敏感桥接：`SECBOT_MCP_ALLOW_SENSITIVE=true`（调用仍受审计约束）
 
 ## ExecGo 沙箱与外部 MCP 扩展
 

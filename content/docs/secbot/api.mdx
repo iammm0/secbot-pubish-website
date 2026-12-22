@@ -26,7 +26,7 @@ SSE 流式聊天接口。
 ```bash
 curl -N -X POST http://127.0.0.1:8000/api/chat \
   -H "Content-Type: application/json" \
-  -d '{"message":"扫描本机系统信息","mode":"agent","agent":"hackbot"}'
+  -d '{"message":"扫描本机系统信息","mode":"agent","agent":"superhackbot"}'
 ```
 
 请求体：
@@ -36,12 +36,12 @@ curl -N -X POST http://127.0.0.1:8000/api/chat \
 | `message` | string | 是 | 用户输入 |
 | `session_id` | string | 否 | 会话 ID，不传则使用 `default` |
 | `mode` | `agent` | 否 | 统一 agent 模式，默认 `agent`；问答、追问、简单任务和复杂任务由后端自动分流 |
-| `agent` | string | 否 | 推荐 `hackbot` 或 `superhackbot`，默认 `hackbot` |
+| `agent` | string | 否 | 推荐 `superhackbot`；`hackbot` / `secbot-cli` 为兼容别名，解析后均为 SuperHackbot |
 | `prompt` | string | 否 | 自定义提示词，当前后端保留字段 |
 | `model` | string | 否 | 模型偏好，当前后端保留字段 |
 | `client_shell` | object | 否 | 客户端终端环境信息 |
 
-TUI 中的 `secbot-cli` 是历史兼容别名；后端实际执行会落到 `hackbot`。
+客户端可不传 `agent`；传 `hackbot` / `secbot-cli` 时后端会解析为 `superhackbot`。
 
 常见 SSE 事件：
 
@@ -74,7 +74,7 @@ TUI 中的 `secbot-cli` 是历史兼容别名；后端实际执行会落到 `hac
 ```bash
 curl -X POST http://127.0.0.1:8000/api/chat/sync \
   -H "Content-Type: application/json" \
-  -d '{"message":"你好","mode":"agent","agent":"hackbot"}'
+  -d '{"message":"你好","mode":"agent","agent":"superhackbot"}'
 ```
 
 响应示例：
@@ -82,7 +82,7 @@ curl -X POST http://127.0.0.1:8000/api/chat/sync \
 ```json
 {
   "response": "你好，请问需要我做什么？",
-  "agent": "hackbot"
+  "agent": "superhackbot"
 }
 ```
 
@@ -147,10 +147,11 @@ root 权限确认回调。字段名使用 camelCase。
 curl http://127.0.0.1:8000/api/agents
 ```
 
-当前返回的核心类型：
+当前对外展示的智能体（产品侧已统一为 SuperHackbot，不再提供客户端切换）：
 
-- `hackbot`
-- `superhackbot`
+- `superhackbot` — 统一安全测试智能体（ReAct，全工具，敏感操作自动执行；关键决策可 `ask_user`）
+
+`hackbot` 仍可作为 **清内存** 等 API 的兼容别名，解析为同一实例。
 
 ### `POST /api/agents/clear`
 
@@ -158,7 +159,7 @@ curl http://127.0.0.1:8000/api/agents
 
 ```json
 {
-  "agent": "hackbot"
+  "agent": "superhackbot"
 }
 ```
 
