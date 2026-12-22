@@ -281,7 +281,7 @@ async function main() {
         await sleep(700);
       }
       // 展开右侧栏（节点/拓扑/终端）
-      const rail = p.locator("button[title*='展开'],button[title*='收起']").first();
+      const rail = p.locator("button[title*='节点'], button[title*='展开'], button[title*='收起']").first();
       if (await rail.count()) {
         await rail.click().catch(() => {});
         await sleep(900);
