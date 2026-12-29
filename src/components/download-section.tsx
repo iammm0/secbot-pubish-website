@@ -9,7 +9,7 @@ type DownloadSectionProps = {
   messages: SiteMessages;
 };
 
-const VERSION = "0.0.13";
+const VERSION = "0.0.14";
 const RELEASE_TAG = `desktop-app-v${VERSION}`;
 const RELEASE_URL = "https://github.com/iammm0/secbot/releases/latest";
 const ASSET_URL = `https://github.com/iammm0/secbot/releases/download/${RELEASE_TAG}`;

@@ -73,7 +73,7 @@ export default async function Home() {
               <div className="home-hero-copy">
                 <Link href="/#download" className="home-hero-kicker hover:opacity-85">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-start)]" />
-                  <span>v0.0.13 · Latest</span>
+                  <span>v0.0.14 · Latest</span>
                 </Link>
                 <h1 className="home-hero-title">{messages.home.heroTitle}</h1>
                 <p className="home-hero-subtitle">{messages.home.heroSubtitle}</p>
