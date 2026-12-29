@@ -6,9 +6,11 @@ type SiteFooterProps = {
 
 export function SiteFooter({ messages }: SiteFooterProps) {
   return (
-    <footer className="border-t border-[var(--line)] px-4 py-6 text-center text-xs text-[var(--muted-soft)] sm:px-6">
-      <p>{messages.footer.warning}</p>
-      <p className="mt-2 font-mono">&copy; {new Date().getFullYear()} SecBot</p>
+    <footer className="border-t border-[var(--line)]">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-7 text-center text-xs text-[var(--muted)] sm:flex-row sm:text-left">
+        <p>{messages.footer.warning}</p>
+        <p className="font-mono text-[var(--muted-soft)]">&copy; {new Date().getFullYear()} SecBot</p>
+      </div>
     </footer>
   );
 }

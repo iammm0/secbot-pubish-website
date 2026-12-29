@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BookOpenText, Download, GitBranch, House, Menu, PlayCircle, Route, X } from "lucide-react";
+import { GitBranch, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/src/components/theme-toggle";
 import type { SiteMessages } from "@/src/i18n/messages";
 
@@ -17,98 +17,84 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { href: "/", label: messages.nav.home, active: pathname === "/", icon: House },
-    {
-      href: "/#download",
-      label: messages.nav.download,
-      active: false,
-      icon: Download,
-    },
+    { href: "/", label: messages.nav.home, active: pathname === "/" },
+    { href: "/#download", label: messages.nav.download, active: false },
     {
       href: "/docs",
       label: messages.nav.docs,
       active: pathname === "/docs" || pathname.startsWith("/docs/"),
-      icon: BookOpenText,
     },
     {
       href: "/docs/secbot",
       label: messages.nav.start,
       active: pathname === "/docs/secbot" || pathname.startsWith("/docs/secbot/"),
-      icon: PlayCircle,
     },
     {
       href: "/docs/runtime",
       label: messages.nav.runtime,
       active: pathname === "/docs/runtime" || pathname.startsWith("/docs/runtime/"),
-      icon: Route,
     },
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-[var(--header-bg)] backdrop-blur-md">
-      <div className="px-3 py-3 sm:px-6 sm:py-4">
-        <div className="flex items-start justify-between gap-4">
-          <Link href="/" className="flex min-w-0 shrink items-center gap-3 no-underline">
+    <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--header-bg)] backdrop-blur-md">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex h-14 items-center justify-between gap-4">
+          <Link href="/" className="flex min-w-0 shrink items-center gap-2.5 no-underline">
             <Image
               src="/secbot-icon.png"
               alt=""
               aria-hidden="true"
-              width={44}
-              height={44}
-              className="h-11 w-11 shrink-0 object-contain"
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 object-contain"
               priority
             />
-            <div className="min-w-0">
-              <p className="truncate font-mono text-lg font-semibold text-[var(--foreground)]">{messages.brand.name}</p>
-              <p className="hidden text-xs text-[var(--muted)] sm:block">{messages.brand.tagline}</p>
-            </div>
+            <span className="truncate text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
+              {messages.brand.name}
+            </span>
           </Link>
 
-          <nav className="site-desktop-nav items-center gap-1 text-sm">
+          <nav className="site-desktop-nav items-center gap-1">
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`nav-link ${item.active ? "nav-link-active" : ""}`.trim()}
-                aria-label={item.label}
-                title={item.label}
               >
-                <span className="inline-flex items-center gap-2">
-                  <item.icon className="h-4 w-4" />
-                  {item.label}
-                </span>
+                {item.label}
               </Link>
             ))}
             <a
-              className="nav-link"
+              className="nav-link inline-flex items-center gap-1.5"
               href="https://github.com/iammm0/secbot"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={messages.nav.github}
-              title={messages.nav.github}
             >
-              <span className="inline-flex items-center gap-2">
-                <GitBranch className="h-4 w-4" />
-                {messages.nav.github}
-              </span>
+              <GitBranch className="h-3.5 w-3.5" />
+              {messages.nav.github}
             </a>
-            <ThemeToggle ariaLabel={messages.common.toggleTheme} showLabel label={messages.common.themeLabel} />
+            <div className="ml-1">
+              <ThemeToggle ariaLabel={messages.common.toggleTheme} showLabel label={messages.common.themeLabel} />
+            </div>
           </nav>
 
           <button
             type="button"
-            className="site-menu-button ui-button shrink-0"
+            className="site-menu-button ui-button shrink-0 !min-h-8 !px-3 !py-1.5 !text-xs"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? messages.common.closeMenu : messages.common.openMenu}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            <span className="hidden min-[360px]:inline">{mobileOpen ? messages.common.closeMenu : messages.common.openMenu}</span>
+            <span className="hidden min-[360px]:inline">
+              {mobileOpen ? messages.common.closeMenu : messages.common.openMenu}
+            </span>
           </button>
         </div>
 
         <nav
-          className={`site-mobile-nav-panel mt-4 space-y-2 rounded-lg border border-[var(--line)] bg-[var(--panel)] p-3 ${
+          className={`site-mobile-nav-panel mb-3 space-y-1 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 shadow-lg ${
             mobileOpen ? "block" : "hidden"
           }`}
         >
@@ -117,31 +103,26 @@ export function SiteHeader({ messages }: SiteHeaderProps) {
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`block rounded-md px-3 py-2 text-sm no-underline ${
+              className={`block rounded-xl px-3 py-2 text-sm no-underline ${
                 item.active
-                  ? "border border-[var(--line)] bg-[var(--surface-muted)] text-[var(--foreground)]"
+                  ? "bg-[var(--surface-muted)] font-medium text-[var(--foreground)]"
                   : "text-[var(--muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
               }`}
             >
-              <span className="inline-flex items-center gap-2">
-                <item.icon className="h-4 w-4" />
-                {item.label}
-              </span>
+              {item.label}
             </Link>
           ))}
           <a
-            className="block rounded-md px-3 py-2 text-sm text-[var(--muted)] no-underline hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--muted)] no-underline hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
             href="https://github.com/iammm0/secbot"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="inline-flex items-center gap-2">
-              <GitBranch className="h-4 w-4" />
-              {messages.nav.github}
-            </span>
+            <GitBranch className="h-4 w-4" />
+            {messages.nav.github}
           </a>
-          <div className="mt-3 flex items-center gap-2 border-t border-[var(--line-weak)] pt-3">
+          <div className="mt-2 flex items-center gap-2 border-t border-[var(--line)] pt-2.5">
             <ThemeToggle ariaLabel={messages.common.toggleTheme} showLabel label={messages.common.themeLabel} />
           </div>
         </nav>

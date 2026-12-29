@@ -9,8 +9,9 @@ type DownloadSectionProps = {
   messages: SiteMessages;
 };
 
-const RELEASE_TAG = "desktop-app-v0.0.7-beta";
-const RELEASE_URL = "https://github.com/iammm0/secbot/releases";
+const VERSION = "0.0.13";
+const RELEASE_TAG = `desktop-app-v${VERSION}`;
+const RELEASE_URL = "https://github.com/iammm0/secbot/releases/latest";
 const ASSET_URL = `https://github.com/iammm0/secbot/releases/download/${RELEASE_TAG}`;
 
 type DownloadRow = {
@@ -26,22 +27,22 @@ const ROWS: DownloadRow[] = [
     os: "macos",
     arch: "arm64",
     icon: Apple,
-    desktopAsset: "secbot-desktop-0.0.7-beta-macos-arm64-Secbot_0.0.7-beta_aarch64.dmg",
-    tuiAsset: "secbot-tui-0.0.7-beta-macos-arm64.tar.gz",
+    desktopAsset: `secbot-desktop-${VERSION}-macos-arm64-Secbot_${VERSION}_aarch64.dmg`,
+    tuiAsset: `secbot-tui-${VERSION}-macos-arm64.tar.gz`,
   },
   {
     os: "windows",
     arch: "x64",
     icon: Monitor,
-    desktopAsset: "secbot-desktop-0.0.7-beta-windows-x64-Secbot_0.0.7-beta_x64-setup.exe",
-    tuiAsset: "secbot-tui-0.0.7-beta-windows-x64.zip",
+    desktopAsset: `secbot-desktop-${VERSION}-windows-x64-Secbot_${VERSION}_x64-setup.exe`,
+    tuiAsset: `secbot-tui-${VERSION}-windows-x64.zip`,
   },
   {
     os: "linux",
     arch: "x64",
     icon: Laptop,
-    desktopAsset: "secbot-desktop-0.0.7-beta-linux-x64-Secbot_0.0.7-beta_amd64.deb",
-    tuiAsset: "secbot-tui-0.0.7-beta-linux-x64.tar.gz",
+    desktopAsset: `secbot-desktop-${VERSION}-linux-x64-Secbot_${VERSION}_amd64.deb`,
+    tuiAsset: `secbot-tui-${VERSION}-linux-x64.tar.gz`,
   },
 ];
 
@@ -74,10 +75,6 @@ export function DownloadSection({ messages }: DownloadSectionProps) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const recommended = detected
-    ? ROWS.find((row) => row.os === detected.os && row.arch === detected.arch)
-    : undefined;
-
   const note =
     detected?.os === "macos" && detected.arch !== "arm64"
       ? messages.home.download.unsupportedIntel
@@ -85,101 +82,78 @@ export function DownloadSection({ messages }: DownloadSectionProps) {
         ? messages.home.download.unsupported32
         : null;
 
-  const recommendedCard = recommended ? (
-    <div className="home-download-recommended">
-      <article className="home-download-card home-download-card-recommended">
-        <span className="home-download-badge">{m.forYou}</span>
-        <div className="home-download-card-head">
-          <recommended.icon className="home-download-card-icon" aria-hidden="true" />
-          <div>
-            <h3 className="home-download-card-title">{rowLabel(recommended, messages)}</h3>
-            <p className="home-download-card-sub">{m.desktopLabel}</p>
-          </div>
-        </div>
-        {recommended.desktopAsset ? (
-          <a
-            className="ui-button ui-button-primary home-download-card-action"
-            href={`${ASSET_URL}/${recommended.desktopAsset}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            {m.download}
-          </a>
-        ) : null}
-        {recommended.tuiAsset ? (
-          <a
-            className="ui-button home-download-card-action home-download-card-action-ghost"
-            href={`${ASSET_URL}/${recommended.tuiAsset}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Terminal className="h-4 w-4" aria-hidden="true" />
-            {m.tuiLabel}
-          </a>
-        ) : null}
-      </article>
-      {note ? <p className="home-download-note">{note}</p> : null}
-    </div>
-  ) : null;
-
   return (
     <section
       id="download"
       aria-labelledby="download-heading"
-      className="home-download-section mx-auto w-full max-w-7xl px-4 py-12 sm:px-8 lg:px-12"
+      className="home-download-section mx-auto w-full max-w-6xl px-5 py-14"
     >
       <div className="section-head">
-        <span className="home-hero-kicker">{m.kicker}</span>
+        <span className="home-hero-kicker mb-3">
+          {m.kicker} · v{VERSION}
+        </span>
         <h2 id="download-heading" className="section-title">
           {m.title}
         </h2>
         <p className="section-subtitle">{m.subtitle}</p>
       </div>
 
-      {recommendedCard}
-      {!recommended && note ? <p className="home-download-note">{note}</p> : null}
+      {note ? <p className="home-download-note">{note}</p> : null}
 
       <div className="home-download-grid">
-        {ROWS.map((row) => (
-          <article key={`${row.os}-${row.arch}`} className="home-download-card">
-            <div className="home-download-card-head">
-              <row.icon className="home-download-card-icon" aria-hidden="true" />
-              <div>
-                <h3 className="home-download-card-title">{rowLabel(row, messages)}</h3>
-                <p className="home-download-card-sub">{m.desktopLabel}</p>
+        {ROWS.map((row) => {
+          const isRecommended =
+            detected?.os === row.os && detected?.arch === row.arch;
+          return (
+            <article
+              key={`${row.os}-${row.arch}`}
+              className={`home-download-card ${
+                isRecommended ? "home-download-card-recommended" : ""
+              }`.trim()}
+            >
+              {isRecommended ? (
+                <span className="home-download-badge">{m.forYou}</span>
+              ) : null}
+              <div className="home-download-card-head">
+                <row.icon className="home-download-card-icon" aria-hidden="true" />
+                <div>
+                  <h3 className="home-download-card-title">{rowLabel(row, messages)}</h3>
+                  <p className="home-download-card-sub">{m.desktopLabel}</p>
+                </div>
               </div>
-            </div>
-            {row.desktopAsset ? (
-              <a
-                className="ui-button home-download-card-action"
-                href={`${ASSET_URL}/${row.desktopAsset}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                {m.download}
-              </a>
-            ) : null}
-            {row.tuiAsset ? (
-              <a
-                className="ui-button home-download-card-action home-download-card-action-ghost"
-                href={`${ASSET_URL}/${row.tuiAsset}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Terminal className="h-4 w-4" aria-hidden="true" />
-                {m.tuiLabel}
-              </a>
-            ) : null}
-          </article>
-        ))}
+              {row.desktopAsset ? (
+                <a
+                  className={`ui-button home-download-card-action ${
+                    isRecommended ? "ui-button-primary" : ""
+                  }`.trim()}
+                  href={`${ASSET_URL}/${row.desktopAsset}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  {m.download}
+                </a>
+              ) : null}
+              {row.tuiAsset ? (
+                <a
+                  className="ui-button home-download-card-action home-download-card-action-ghost"
+                  href={`${ASSET_URL}/${row.tuiAsset}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Terminal className="h-4 w-4" aria-hidden="true" />
+                  {m.tuiLabel}
+                </a>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
 
       <p className="home-download-footer">
         {m.allPlatforms} ·{" "}
         <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" className="home-download-link">
-          GitHub Releases
+          GitHub Releases (v{VERSION})
         </a>
       </p>
     </section>
